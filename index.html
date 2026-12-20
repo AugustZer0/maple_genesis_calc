@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제네시스 해방 계산기</title>
+<meta name="description" content="주차별 보스 계획으로 어둠의 흔적과 해방 시점을 계산합니다.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="shared" class="shared" hidden>
+  <span>공유받은 계획을 보고 있어요. 내 계획은 그대로 있어요.</span>
+  <button id="shared-save" class="btn">내 계획으로 저장</button>
+  <button id="shared-exit" class="btn">내 계획 보기</button>
+</div>
+
+<header>
+  <div class="bar">
+    <h1>제네시스 해방 계산기</h1>
+    <div class="actions">
+      <button id="share" class="btn">링크 공유</button>
+      <button id="reset" class="btn quiet">초기화</button>
+    </div>
+  </div>
+  <div id="result" class="result" aria-live="polite"></div>
+</header>
+<div class="track-bar"><ol id="track" class="track" aria-label="확인한 주까지의 해방 퀘스트 진행"></ol></div>
+
+<main>
+  <div class="inputs">
+    <section>
+      <h2>현재 상태</h2>
+      <div class="fields">
+        <label>시작일<input type="date" id="start" required></label>
+        <label>진행 중인 퀘스트<select id="stage"></select></label>
+        <label>보유 흔적<input type="number" id="held" min="0" max="6500" inputmode="numeric"></label>
+        <label>제네시스 패스<select id="pass"></select></label>
+      </div>
+      <p id="pass-note" class="note"></p>
+      <fieldset>
+        <legend id="cleared-legend"></legend>
+        <div id="cleared" class="chips"></div>
+      </fieldset>
+    </section>
+
+    <section id="editor">
+      <div class="week-nav">
+        <button id="prev" class="btn" aria-label="이전 주">‹</button>
+        <h2 id="week-title"></h2>
+        <button id="next" class="btn" aria-label="다음 주">›</button>
+      </div>
+      <div class="seg wide" role="group" aria-label="적용 범위">
+        <button data-scope="from">이 주부터 계속</button>
+        <button data-scope="only">이 주만</button>
+      </div>
+      <div class="quick">
+        <span>한 번에 선택</span>
+        <button class="btn" data-fill="normal">노멀</button>
+        <button class="btn" data-fill="hard">하드</button>
+        <button class="btn" data-fill="none">안 잡음</button>
+        <button class="btn quiet" id="undo-week">이 주 변경 취소</button>
+      </div>
+      <div id="bosses"></div>
+      <button id="confirm" class="btn confirm" type="button"></button>
+      <p id="confirm-note" class="note"></p>
+    </section>
+  </div>
+
+  <section class="plan">
+    <h2>주차별 진행</h2>
+    <p class="note">주를 누르면 그 주의 보스를 바꿀 수 있어요.</p>
+    <ol id="weeks" class="weeks"></ol>
+  </section>
+</main>
+
+<footer>
+  <p>흔적이 다 모인 주에 해당 퀘스트 보스도 바로 깬다고 가정합니다. 파티 흔적은 인원수로 나눠 소수점을 버린 뒤 패스 3배를 적용합니다.</p>
+  <p>보스별 수치는 2026년 12월 커뮤니티 자료 기준이며, 게임 패치에 따라 달라질 수 있습니다. 넥슨과 무관한 팬 제작 도구입니다.</p>
+</footer>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
